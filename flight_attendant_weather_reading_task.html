@@ -1,0 +1,855 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body { font-family: 'DM Sans', sans-serif; }
+
+  .app {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    color: var(--color-text-primary);
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+
+  .badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .badge-blue { background: #E6F1FB; color: #0C447C; }
+  .badge-teal { background: #E1F5EE; color: #085041; }
+  .badge-amber { background: #FAEEDA; color: #633806; }
+  .badge-green { background: #EAF3DE; color: #27500A; }
+  .badge-coral { background: #FAECE7; color: #712B13; }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-text-primary);
+  }
+
+  h2 {
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-secondary);
+    margin-bottom: 1rem;
+  }
+
+  .section {
+    margin-bottom: 2.5rem;
+  }
+
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 8px;
+    margin-bottom: 1.5rem;
+  }
+
+  .vocab-card {
+    background: var(--color-background-secondary);
+    border-radius: var(--border-radius-md);
+    padding: 10px 14px;
+    border: 0.5px solid var(--color-border-tertiary);
+  }
+
+  .vocab-word {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+
+  .vocab-def {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+
+  .reading-box {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 1.5rem 2rem;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--color-text-primary);
+  }
+
+  .reading-box p { margin-bottom: 1rem; }
+  .reading-box p:last-child { margin-bottom: 0; }
+
+  mark {
+    background: #B5D4F4;
+    color: #042C53;
+    padding: 1px 3px;
+    border-radius: 3px;
+    font-weight: 500;
+  }
+
+  .task-block {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .task-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .task-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #E6F1FB;
+    color: #0C447C;
+    font-size: 12px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    border-radius: var(--border-radius-md);
+    border: 0.5px solid var(--color-border-tertiary);
+    cursor: pointer;
+    font-size: 14px;
+    background: var(--color-background-secondary);
+    transition: border-color 0.15s, background 0.15s;
+    user-select: none;
+  }
+
+  .option:hover { border-color: var(--color-border-secondary); }
+
+  .option.correct { background: #EAF3DE; border-color: #3B6D11; color: #173404; }
+  .option.wrong { background: #FCEBEB; border-color: #A32D2D; color: #501313; }
+
+  .option-letter {
+    font-size: 12px;
+    font-weight: 500;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+  }
+
+  .feedback {
+    font-size: 13px;
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: var(--border-radius-md);
+    display: none;
+  }
+
+  .feedback.show { display: block; }
+  .feedback.correct { background: #EAF3DE; color: #27500A; }
+  .feedback.wrong { background: #FCEBEB; color: #791F1F; }
+
+  .tf-options { display: flex; gap: 8px; margin-top: 8px; }
+
+  .tf-btn {
+    padding: 8px 20px;
+    border-radius: var(--border-radius-md);
+    border: 0.5px solid var(--color-border-tertiary);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    background: var(--color-background-secondary);
+    color: var(--color-text-primary);
+    transition: all 0.15s;
+  }
+
+  .tf-btn:hover { border-color: var(--color-border-secondary); }
+  .tf-btn.correct { background: #EAF3DE; border-color: #3B6D11; color: #173404; }
+  .tf-btn.wrong { background: #FCEBEB; border-color: #A32D2D; color: #501313; }
+
+  .fill-input {
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-md);
+    padding: 8px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    background: var(--color-background-secondary);
+    color: var(--color-text-primary);
+    width: 100%;
+    margin-top: 8px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .fill-input:focus { border-color: var(--color-border-primary); }
+  .fill-input.correct { border-color: #3B6D11; background: #EAF3DE; color: #173404; }
+  .fill-input.wrong { border-color: #A32D2D; background: #FCEBEB; }
+
+  .check-btn {
+    margin-top: 8px;
+    padding: 7px 16px;
+    border-radius: var(--border-radius-md);
+    border: 0.5px solid var(--color-border-secondary);
+    cursor: pointer;
+    font-size: 13px;
+    font-family: inherit;
+    background: var(--color-background-secondary);
+    color: var(--color-text-primary);
+    transition: all 0.15s;
+  }
+
+  .check-btn:hover { background: var(--color-background-tertiary); }
+
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .chip {
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 0.5px solid var(--color-border-tertiary);
+    font-size: 13px;
+    background: var(--color-background-secondary);
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--color-text-primary);
+  }
+
+  .chip:hover { border-color: var(--color-border-primary); }
+  .chip.used { opacity: 0.35; pointer-events: none; }
+
+  .score-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    background: var(--color-background-secondary);
+    border-radius: var(--border-radius-md);
+    border: 0.5px solid var(--color-border-tertiary);
+    font-size: 13px;
+    margin-bottom: 1.5rem;
+  }
+
+  .score-num {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+
+  .tab-bar {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 1.5rem;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    padding-bottom: 0;
+  }
+
+  .tab {
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: var(--color-text-secondary);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -0.5px;
+    font-family: inherit;
+    transition: color 0.15s;
+  }
+
+  .tab.active {
+    color: #185FA5;
+    border-bottom-color: #185FA5;
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .production-area {
+    background: var(--color-background-secondary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .production-prompt {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+
+  .production-input {
+    width: 100%;
+    min-height: 90px;
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-md);
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    background: var(--color-background-primary);
+    color: var(--color-text-primary);
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.15s;
+    line-height: 1.6;
+  }
+
+  .production-input:focus { border-color: var(--color-border-primary); }
+
+  .send-btn {
+    margin-top: 8px;
+    padding: 8px 18px;
+    border-radius: var(--border-radius-md);
+    border: 0.5px solid var(--color-border-secondary);
+    cursor: pointer;
+    font-size: 13px;
+    font-family: inherit;
+    background: var(--color-background-secondary);
+    color: var(--color-text-primary);
+    transition: all 0.15s;
+  }
+
+  .send-btn:hover { background: var(--color-background-tertiary); }
+
+  .divider {
+    height: 0.5px;
+    background: var(--color-border-tertiary);
+    margin: 2rem 0;
+  }
+
+  .info-box {
+    background: #E6F1FB;
+    border: 0.5px solid #B5D4F4;
+    border-radius: var(--border-radius-md);
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #0C447C;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+  }
+</style>
+
+<div class="app">
+
+  <div class="header">
+    <div>
+      <h1>Weather at 35,000 Feet</h1>
+      <div style="display:flex; gap:6px; margin-top:8px; flex-wrap:wrap;">
+        <span class="badge badge-blue">Reading</span>
+        <span class="badge badge-teal">B1–B2</span>
+        <span class="badge badge-amber">Flight Attendant English</span>
+        <span class="badge badge-coral">Weather Vocabulary</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="score-bar">
+    <span style="color:var(--color-text-secondary); font-size:13px;">Score:</span>
+    <span class="score-num" id="scoreDisplay">0 / 0</span>
+    <span style="color:var(--color-text-secondary);">correct answers</span>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab active" onclick="switchTab('vocab')">Vocabulary</button>
+    <button class="tab" onclick="switchTab('reading')">Reading</button>
+    <button class="tab" onclick="switchTab('comprehension')">Comprehension</button>
+    <button class="tab" onclick="switchTab('language')">Language</button>
+    <button class="tab" onclick="switchTab('production')">Production</button>
+  </div>
+
+  <!-- VOCAB TAB -->
+  <div class="tab-content active" id="tab-vocab">
+    <div class="section">
+      <h2>Key Vocabulary — Weather</h2>
+      <div class="vocab-grid">
+        <div class="vocab-card"><div class="vocab-word">turbulence</div><div class="vocab-def">sudden, irregular air movement that shakes an aircraft</div></div>
+        <div class="vocab-card"><div class="vocab-word">severe</div><div class="vocab-def">very serious or extreme (e.g. severe storm)</div></div>
+        <div class="vocab-card"><div class="vocab-word">overcast</div><div class="vocab-def">sky completely covered with clouds</div></div>
+        <div class="vocab-card"><div class="vocab-word">visibility</div><div class="vocab-def">how far you can see in current conditions</div></div>
+        <div class="vocab-card"><div class="vocab-word">forecast</div><div class="vocab-def">a prediction of future weather</div></div>
+        <div class="vocab-card"><div class="vocab-word">thunderstorm</div><div class="vocab-def">a storm with lightning, thunder, and heavy rain</div></div>
+        <div class="vocab-card"><div class="vocab-word">gusty winds</div><div class="vocab-def">sudden bursts of strong, irregular wind</div></div>
+        <div class="vocab-card"><div class="vocab-word">light drizzle</div><div class="vocab-def">very fine, gentle rain</div></div>
+        <div class="vocab-card"><div class="vocab-word">clear skies</div><div class="vocab-def">no clouds; excellent flying conditions</div></div>
+        <div class="vocab-card"><div class="vocab-word">temperature drop</div><div class="vocab-def">when the temperature decreases suddenly</div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Key Vocabulary — Flight Attendant Duties</h2>
+      <div class="vocab-grid">
+        <div class="vocab-card"><div class="vocab-word">fasten seatbelt</div><div class="vocab-def">secure yourself in your seat for safety</div></div>
+        <div class="vocab-card"><div class="vocab-word">brace position</div><div class="vocab-def">a protective posture used in emergencies</div></div>
+        <div class="vocab-card"><div class="vocab-word">proceed to</div><div class="vocab-def">go to a place in an orderly way</div></div>
+        <div class="vocab-card"><div class="vocab-word">cabin crew</div><div class="vocab-def">all flight attendants working on the plane</div></div>
+        <div class="vocab-card"><div class="vocab-word">altitude</div><div class="vocab-def">height above sea level</div></div>
+        <div class="vocab-card"><div class="vocab-word">divert</div><div class="vocab-def">change the flight's course to a different airport</div></div>
+        <div class="vocab-card"><div class="vocab-word">choppy</div><div class="vocab-def">irregular; used to describe rough air</div></div>
+        <div class="vocab-card"><div class="vocab-word">precaution</div><div class="vocab-def">a measure taken to prevent danger</div></div>
+        <div class="vocab-card"><div class="vocab-word">descend</div><div class="vocab-def">to move downward; to lose altitude</div></div>
+        <div class="vocab-card"><div class="vocab-word">briefing</div><div class="vocab-def">a short meeting with important information</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- READING TAB -->
+  <div class="tab-content" id="tab-reading">
+    <div class="info-box">Read the text carefully. Highlighted words are key vocabulary items from the lesson.</div>
+    <div class="reading-box">
+      <p><strong>Flight CA447: A Challenging Journey</strong></p>
+      <p>It was supposed to be a routine flight from London Heathrow to New York JFK — a journey that the cabin crew of FlightConnect Airways had made hundreds of times before. However, that Tuesday morning, the <mark>forecast</mark> was already making the experienced <mark>cabin crew</mark> nervous. The meteorological report showed <mark>severe</mark> <mark>thunderstorms</mark> developing over the mid-Atlantic, with <mark>visibility</mark> dropping below safe limits at JFK due to thick fog.</p>
+
+      <p>Senior flight attendant Maria Torres received her pre-departure <mark>briefing</mark> from Captain Hendricks at 06:45. "We're expecting a <mark>turbulence</mark> zone between hours two and three of the flight," he explained. "The air above the storm front will be extremely <mark>choppy</mark>. Passengers must remain seated with their seatbelts fastened during that period." Maria nodded, mentally preparing her announcements and reviewing the <mark>brace position</mark> instructions she might need to deliver.</p>
+
+      <p>After takeoff, the first hour of the flight was smooth. Outside the windows, passengers enjoyed <mark>clear skies</mark> and perfect conditions at cruising <mark>altitude</mark>. But by hour two, the situation changed rapidly. Dark storm clouds appeared on the horizon, and the aircraft began to shake gently. The captain came on the intercom: "Ladies and gentlemen, we are approaching a zone of significant <mark>turbulence</mark>. As a <mark>precaution</mark>, please <mark>fasten your seatbelts</mark> immediately and remain seated. Cabin crew, please <mark>proceed to</mark> your seats."</p>
+
+      <p>The <mark>turbulence</mark> lasted for nearly forty minutes. At its worst, the plane dropped several hundred feet in a matter of seconds. The <mark>gusty winds</mark> at that <mark>altitude</mark> — roughly 35,000 feet — were recorded at over 120 miles per hour. Some passengers gripped their armrests in fear, while others tried to stay calm. Maria moved quickly and professionally through the cabin before the worst of the shaking began, checking that all bags were stored correctly and that no hot drinks were on tables.</p>
+
+      <p>As the flight approached New York, conditions on the ground had not improved. The <mark>overcast</mark> sky had brought <mark>light drizzle</mark>, and a sharp <mark>temperature drop</mark> of nearly 10 degrees Celsius had occurred since morning. More seriously, <mark>visibility</mark> at JFK had fallen to just 400 metres — far below the minimum required for a safe landing. Captain Hendricks made the difficult decision to <mark>divert</mark> the flight to Boston Logan Airport, where conditions were better.</p>
+
+      <p>Over the intercom, Maria calmly announced: "Ladies and gentlemen, due to adverse weather conditions at our destination, our captain has decided to divert to Boston Logan Airport. We understand this is inconvenient, and we sincerely apologise for the disruption. Our cabin crew will assist you with any connecting flight information once we land. We expect to arrive in Boston in approximately 25 minutes. Please keep your seatbelts fastened."</p>
+
+      <p>Later, reflecting on the flight, Maria said it was a reminder that weather — not schedules, not passenger expectations — always has the final word. For flight attendants, knowing how to communicate weather challenges to passengers clearly, calmly, and professionally is one of the most important skills in the job.</p>
+    </div>
+  </div>
+
+  <!-- COMPREHENSION TAB -->
+  <div class="tab-content" id="tab-comprehension">
+    <h2>True / False / Not Given</h2>
+    <p style="font-size:14px; color:var(--color-text-secondary); margin-bottom:1rem;">Decide if each statement is True (T), False (F), or Not Given (NG) based on the text.</p>
+
+    <div id="tf-tasks"></div>
+
+    <div class="divider"></div>
+    <h2>Multiple Choice</h2>
+
+    <div id="mc-tasks"></div>
+  </div>
+
+  <!-- LANGUAGE TAB -->
+  <div class="tab-content" id="tab-language">
+    <h2>Fill in the Gaps</h2>
+    <p style="font-size:14px; color:var(--color-text-secondary); margin-bottom:1rem;">Use the word bank to complete the sentences. Click a word to insert it.</p>
+
+    <div class="word-bank" id="wordBank"></div>
+    <div id="fill-tasks"></div>
+
+    <div class="divider"></div>
+    <h2>Positive or Negative?</h2>
+    <p style="font-size:14px; color:var(--color-text-secondary); margin-bottom:1rem;">Decide if each weather phrase describes a <strong>positive</strong> (good) or <strong>negative</strong> (bad) condition for flying.</p>
+    <div id="pn-tasks"></div>
+
+    <div class="divider"></div>
+    <h2>Vocabulary in Context</h2>
+    <div id="context-tasks"></div>
+  </div>
+
+  <!-- PRODUCTION TAB -->
+  <div class="tab-content" id="tab-production">
+    <div class="info-box">Write your answers in the boxes below, then click "Get Feedback ↗" to send them to Claude for detailed feedback.</div>
+
+    <div id="production-tasks"></div>
+  </div>
+
+</div>
+
+<script>
+let score = 0;
+let total = 0;
+
+function updateScore(correct) {
+  total++;
+  if (correct) score++;
+  document.getElementById('scoreDisplay').textContent = score + ' / ' + total;
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+const tfData = [
+  { stmt: "Maria Torres is the captain of the flight.", answer: "F", exp: "Maria Torres is the senior flight attendant, not the captain. The captain is Captain Hendricks." },
+  { stmt: "The turbulence zone was expected before the flight departed.", answer: "T", exp: "Correct. Captain Hendricks told Maria about the turbulence zone during the pre-departure briefing." },
+  { stmt: "All passengers remained calm during the turbulence.", answer: "F", exp: "False. Some passengers 'gripped their armrests in fear'." },
+  { stmt: "The flight was diverted because of bad weather in Boston.", answer: "F", exp: "False. The flight was diverted TO Boston because of bad weather AT JFK (New York)." },
+  { stmt: "Visibility at JFK was 400 metres when the plane approached.", answer: "T", exp: "Correct. The text states visibility had 'fallen to just 400 metres'." },
+  { stmt: "Maria had never experienced turbulence before.", answer: "NG", exp: "Not Given. The text does not mention her previous experiences with turbulence." },
+  { stmt: "The wind speed at 35,000 feet exceeded 120 miles per hour.", answer: "T", exp: "Correct. The text states gusty winds were 'recorded at over 120 miles per hour'." },
+  { stmt: "Passengers received a refund for the inconvenience.", answer: "NG", exp: "Not Given. The text does not mention any refunds." },
+];
+
+const mcData = [
+  {
+    q: "1. Why did the cabin crew feel nervous before the flight?",
+    opts: ["The plane had a technical problem", "The weather forecast predicted severe storms", "There were too many passengers", "The captain was ill"],
+    correct: 1,
+    exp: "The meteorological report showed severe thunderstorms and low visibility, making the crew nervous."
+  },
+  {
+    q: "2. What did Captain Hendricks ask the cabin crew to do when turbulence began?",
+    opts: ["Serve drinks to passengers", "Check passengers' passports", "Proceed to their seats", "Open the emergency exits"],
+    correct: 2,
+    exp: "The captain said: 'Cabin crew, please proceed to your seats.'"
+  },
+  {
+    q: "3. What does 'divert' mean in this context?",
+    opts: ["Cancel the flight completely", "Change the plane's destination", "Speed up to avoid the storm", "Ask passengers to leave the plane"],
+    correct: 1,
+    exp: "To divert means to change the flight's course to a different airport."
+  },
+  {
+    q: "4. According to the text, what is one of the most important skills for flight attendants?",
+    opts: ["Being able to cook meals quickly", "Communicating weather challenges calmly", "Knowing how to fly the plane", "Speaking many foreign languages"],
+    correct: 1,
+    exp: "Maria reflects that communicating weather challenges 'clearly, calmly, and professionally is one of the most important skills in the job.'"
+  },
+  {
+    q: "5. What weather conditions were at JFK when the plane approached?",
+    opts: ["Clear skies and strong sunshine", "Heavy snow and gusty winds", "Overcast sky, drizzle, and low visibility", "Thunderstorms and lightning"],
+    correct: 2,
+    exp: "JFK had overcast sky, light drizzle, a temperature drop, and visibility of only 400 metres."
+  }
+];
+
+const fillWords = ["turbulence", "visibility", "overcast", "precaution", "divert", "altitude", "forecast", "briefing"];
+const fillTasks = [
+  { sentence: "The captain checked the weather ___ before every flight.", answer: "forecast" },
+  { sentence: "Poor ___ means pilots cannot see very far ahead.", answer: "visibility" },
+  { sentence: "Passengers must fasten their seatbelts during ___.", answer: "turbulence" },
+  { sentence: "As a ___, all drinks were removed from tables before landing.", answer: "precaution" },
+  { sentence: "The ___ sky made the afternoon feel dark and gloomy.", answer: "overcast" },
+  { sentence: "The cabin crew attended a pre-flight ___ at 06:30.", answer: "briefing" },
+  { sentence: "We had to ___ to Istanbul because of the storm over Athens.", answer: "divert" },
+  { sentence: "The plane reached its cruising ___ of 36,000 feet.", answer: "altitude" },
+];
+
+let fillAnswers = {};
+let usedWords = {};
+fillWords.forEach(w => usedWords[w] = false);
+
+const pnData = [
+  { phrase: "clear skies", answer: "positive", explain: "Clear skies mean excellent visibility and smooth flying." },
+  { phrase: "severe turbulence", answer: "negative", explain: "Severe turbulence is dangerous and uncomfortable." },
+  { phrase: "light drizzle", answer: "negative", explain: "Even light drizzle can reduce visibility and affect landing." },
+  { phrase: "gusty winds", answer: "negative", explain: "Gusty winds make takeoff and landing more difficult." },
+  { phrase: "overcast sky", answer: "negative", explain: "Overcast conditions reduce visibility for pilots." },
+  { phrase: "smooth conditions", answer: "positive", explain: "Smooth conditions mean no turbulence and a comfortable flight." },
+  { phrase: "temperature drop", answer: "negative", explain: "A sudden temperature drop can indicate bad weather ahead." },
+  { phrase: "good visibility", answer: "positive", explain: "Good visibility is essential for safe takeoffs and landings." },
+];
+
+const contextTasks = [
+  {
+    q: "Choose the correct word to complete the announcement.",
+    sentence: 'Ladies and gentlemen, please ___ your seatbelts as we are entering a zone of turbulence.',
+    opts: ["open", "fasten", "remove", "break"],
+    correct: 1,
+    exp: "'Fasten your seatbelts' is the standard and correct aviation phrase."
+  },
+  {
+    q: "Which word best replaces the underlined phrase?",
+    sentence: "The plane was shaking a lot during the final approach.",
+    opts: ["was smooth", "was experiencing turbulence", "was climbing", "was refuelling"],
+    correct: 1,
+    exp: "'Experiencing turbulence' is the professional aviation term for a shaking aircraft."
+  },
+  {
+    q: "Complete the flight attendant announcement.",
+    sentence: "Due to adverse weather conditions, our captain has decided to ___ the flight to a nearby airport.",
+    opts: ["cancel", "delay", "divert", "speed up"],
+    correct: 2,
+    exp: "To 'divert' specifically means to change the destination to a different airport."
+  },
+];
+
+const productionTasks = [
+  {
+    label: "Task 1 — Announcement",
+    prompt: "You are a flight attendant. Write a short announcement (3–5 sentences) to inform passengers that the flight is experiencing turbulence. Use at least 4 words from the vocabulary list.",
+    placeholder: "Ladies and gentlemen...",
+  },
+  {
+    label: "Task 2 — Email",
+    prompt: "Write a short email (4–6 sentences) from a flight attendant to a colleague describing the difficult weather conditions on a recent flight. Use at least 5 vocabulary items from the lesson.",
+    placeholder: "Hi [Name],\n\nI wanted to tell you about my flight yesterday...",
+  },
+  {
+    label: "Task 3 — Discussion",
+    prompt: "In 4–6 sentences, explain: Why is it important for flight attendants to understand weather vocabulary? Give at least two specific reasons.",
+    placeholder: "Understanding weather vocabulary is important because...",
+  },
+  {
+    label: "Task 4 — Positive vs Negative",
+    prompt: "Write two short sentences for a flight announcement: one describing POSITIVE weather conditions at the destination, and one describing NEGATIVE conditions that caused a change of plans.",
+    placeholder: "Positive: We are pleased to inform you that...\nNegative: Unfortunately, due to...",
+  },
+];
+
+function buildTF() {
+  const container = document.getElementById('tf-tasks');
+  tfData.forEach((item, i) => {
+    const block = document.createElement('div');
+    block.className = 'task-block';
+    block.innerHTML = `
+      <div class="task-title"><span class="task-num">${i+1}</span>${item.stmt}</div>
+      <div class="tf-options">
+        <button class="tf-btn" onclick="checkTF(this, 'T', '${item.answer}', '${item.exp.replace(/'/g,"\\'")}', ${i})">True</button>
+        <button class="tf-btn" onclick="checkTF(this, 'F', '${item.answer}', '${item.exp.replace(/'/g,"\\'")}', ${i})">False</button>
+        <button class="tf-btn" onclick="checkTF(this, 'NG', '${item.answer}', '${item.exp.replace(/'/g,"\\'")}', ${i})">Not Given</button>
+      </div>
+      <div class="feedback" id="tf-fb-${i}"></div>
+    `;
+    container.appendChild(block);
+  });
+}
+
+const tfAnswered = {};
+function checkTF(btn, chosen, answer, exp, idx) {
+  if (tfAnswered[idx]) return;
+  tfAnswered[idx] = true;
+  const correct = chosen === answer;
+  btn.classList.add(correct ? 'correct' : 'wrong');
+  if (!correct) {
+    btn.parentElement.querySelectorAll('.tf-btn').forEach(b => {
+      if (b.textContent.trim().startsWith(answer)) b.classList.add('correct');
+    });
+  }
+  const fb = document.getElementById('tf-fb-' + idx);
+  fb.textContent = exp;
+  fb.className = 'feedback show ' + (correct ? 'correct' : 'wrong');
+  updateScore(correct);
+}
+
+function buildMC() {
+  const container = document.getElementById('mc-tasks');
+  mcData.forEach((item, i) => {
+    const block = document.createElement('div');
+    block.className = 'task-block';
+    let optHTML = item.opts.map((o, j) => `
+      <div class="option" onclick="checkMC(this, ${j}, ${item.correct}, '${item.exp.replace(/'/g,"\\'")}', 'mc-fb-${i}')">
+        <span class="option-letter">${['A','B','C','D'][j]}</span>${o}
+      </div>`).join('');
+    block.innerHTML = `<div class="task-title"><span class="task-num">${i+1}</span>${item.q}</div>
+      <div class="options">${optHTML}</div>
+      <div class="feedback" id="mc-fb-${i}"></div>`;
+    container.appendChild(block);
+  });
+}
+
+const mcAnswered = {};
+function checkMC(el, chosen, correct, exp, fbId) {
+  const block = el.closest('.task-block');
+  const key = fbId;
+  if (mcAnswered[key]) return;
+  mcAnswered[key] = true;
+  const isCorrect = chosen === correct;
+  el.classList.add(isCorrect ? 'correct' : 'wrong');
+  if (!isCorrect) block.querySelectorAll('.option')[correct].classList.add('correct');
+  const fb = document.getElementById(fbId);
+  fb.textContent = exp;
+  fb.className = 'feedback show ' + (isCorrect ? 'correct' : 'wrong');
+  updateScore(isCorrect);
+}
+
+function buildWordBank() {
+  const wb = document.getElementById('wordBank');
+  fillWords.forEach(w => {
+    const chip = document.createElement('span');
+    chip.className = 'chip';
+    chip.id = 'chip-' + w;
+    chip.textContent = w;
+    chip.onclick = () => insertWord(w);
+    wb.appendChild(chip);
+  });
+}
+
+let activeInput = null;
+function insertWord(word) {
+  if (!activeInput || usedWords[word]) return;
+  const idx = activeInput.dataset.idx;
+  if (fillAnswers[idx]) {
+    const prev = fillAnswers[idx];
+    usedWords[prev] = false;
+    document.getElementById('chip-' + prev).classList.remove('used');
+  }
+  fillAnswers[idx] = word;
+  usedWords[word] = true;
+  document.getElementById('chip-' + word).classList.add('used');
+  activeInput.value = word;
+  activeInput.style.borderColor = '';
+  activeInput.style.background = '';
+}
+
+function buildFill() {
+  const container = document.getElementById('fill-tasks');
+  fillTasks.forEach((item, i) => {
+    const block = document.createElement('div');
+    block.className = 'task-block';
+    const parts = item.sentence.split('___');
+    block.innerHTML = `
+      <div style="font-size:14px; line-height:2; display:flex; align-items:center; flex-wrap:wrap; gap:4px;">
+        <span>${parts[0]}</span>
+        <input type="text" class="fill-input" style="width:140px; margin:0; display:inline-block;" readonly placeholder="click a word" data-idx="${i}" id="fill-${i}">
+        <span>${parts[1]}</span>
+      </div>
+      <button class="check-btn" onclick="checkFill(${i}, '${item.answer}')">Check</button>
+      <div class="feedback" id="fill-fb-${i}"></div>
+    `;
+    container.appendChild(block);
+    block.querySelector('input').addEventListener('focus', function() { activeInput = this; });
+  });
+}
+
+const fillAnswered = {};
+function checkFill(idx, answer) {
+  if (fillAnswered[idx]) return;
+  const input = document.getElementById('fill-' + idx);
+  const val = (input.value || '').trim().toLowerCase();
+  const correct = val === answer;
+  fillAnswered[idx] = true;
+  input.classList.add(correct ? 'correct' : 'wrong');
+  const fb = document.getElementById('fill-fb-' + idx);
+  fb.textContent = correct ? 'Correct!' : 'The correct answer is: ' + answer;
+  fb.className = 'feedback show ' + (correct ? 'correct' : 'wrong');
+  updateScore(correct);
+}
+
+function buildPN() {
+  const container = document.getElementById('pn-tasks');
+  pnData.forEach((item, i) => {
+    const block = document.createElement('div');
+    block.className = 'task-block';
+    block.innerHTML = `
+      <div class="task-title"><span class="task-num">${i+1}</span><em>"${item.phrase}"</em></div>
+      <div class="tf-options">
+        <button class="tf-btn" onclick="checkPN(this, 'positive', '${item.answer}', '${item.explain}', 'pn-fb-${i}', ${i})">Positive</button>
+        <button class="tf-btn" onclick="checkPN(this, 'negative', '${item.answer}', '${item.explain}', 'pn-fb-${i}', ${i})">Negative</button>
+      </div>
+      <div class="feedback" id="pn-fb-${i}"></div>
+    `;
+    container.appendChild(block);
+  });
+}
+
+const pnAnswered = {};
+function checkPN(btn, chosen, answer, exp, fbId, idx) {
+  if (pnAnswered[idx]) return;
+  pnAnswered[idx] = true;
+  const correct = chosen === answer;
+  btn.classList.add(correct ? 'correct' : 'wrong');
+  if (!correct) {
+    btn.parentElement.querySelectorAll('.tf-btn').forEach(b => {
+      if (b.textContent.toLowerCase() === answer) b.classList.add('correct');
+    });
+  }
+  const fb = document.getElementById(fbId);
+  fb.textContent = exp;
+  fb.className = 'feedback show ' + (correct ? 'correct' : 'wrong');
+  updateScore(correct);
+}
+
+function buildContext() {
+  const container = document.getElementById('context-tasks');
+  contextTasks.forEach((item, i) => {
+    const block = document.createElement('div');
+    block.className = 'task-block';
+    let optHTML = item.opts.map((o, j) => `
+      <div class="option" onclick="checkMC(this, ${j}, ${item.correct}, '${item.exp.replace(/'/g,"\\'")}', 'ctx-fb-${i}')">
+        <span class="option-letter">${['A','B','C','D'][j]}</span>${o}
+      </div>`).join('');
+    block.innerHTML = `
+      <div class="task-title"><span class="task-num">${i+1}</span>${item.q}</div>
+      <div style="font-size:14px; color:var(--color-text-secondary); margin-bottom:8px; font-style:italic;">"${item.sentence}"</div>
+      <div class="options">${optHTML}</div>
+      <div class="feedback" id="ctx-fb-${i}"></div>
+    `;
+    container.appendChild(block);
+  });
+}
+
+function buildProduction() {
+  const container = document.getElementById('production-tasks');
+  productionTasks.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'production-area';
+    div.innerHTML = `
+      <div style="font-size:13px; font-weight:500; color:var(--color-text-secondary); margin-bottom:6px;">${item.label}</div>
+      <div class="production-prompt">${item.prompt}</div>
+      <textarea class="production-input" id="prod-${i}" placeholder="${item.placeholder}"></textarea>
+      <button class="send-btn" onclick="sendProduction(${i})">Get Feedback ↗</button>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function sendProduction(i) {
+  const text = document.getElementById('prod-' + i).value.trim();
+  if (!text) { alert('Please write your answer first.'); return; }
+  const task = productionTasks[i];
+  const prompt = `You are an English language teacher specialising in aviation English for flight attendants. A student completed the following writing task:
+
+TASK: ${task.prompt}
+
+STUDENT'S ANSWER: "${text}"
+
+Please give feedback in 3 parts:
+1. What they did well (mention specific phrases)
+2. One or two things to improve (vocabulary, grammar, or professional tone)
+3. A model answer using weather and aviation vocabulary
+
+Keep your feedback encouraging and specific.`;
+  sendPrompt(prompt);
+}
+
+buildTF();
+buildMC();
+buildWordBank();
+buildFill();
+buildPN();
+buildContext();
+buildProduction();
+</script>
